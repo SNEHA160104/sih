@@ -1,0 +1,17 @@
+# FastAPI web framework and server
+fastapi
+uvicorn[standard]
+
+# Data Validation and Configuration
+pydantic
+python-dotenv
+
+# Database (PostgreSQL)
+sqlalchemy
+psycopg2-binary
+
+# Cache and Real-time State (Redis)
+redis
+
+# Optimization and AI (as per your PPT methodology)
+ortools

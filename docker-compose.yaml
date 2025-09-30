@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  # 1. PostgreSQL Database Service (for Timetables, Historical Data)
+  postgres_db:
+    image: postgres:14-alpine
+    container_name: sih_postgres
+    restart: always
+    environment:
+      # CRITICAL: These must match the credentials in your backend/.env file
+      POSTGRES_USER: zenz_user
+      POSTGRES_PASSWORD: supersecurepass
+      POSTGRES_DB: rail_db
+    ports:
+      # Maps local port 5432 to the container's port 5432
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+
+  # 2. Redis Cache Service (for Real-time State Estimation)
+  redis_cache:
+    image: redis:6.2-alpine
+    container_name: sih_redis
+    restart: always
+    ports:
+      # Maps local port 6379 to the container's port 6379
+      - "6379:6379"
+
+# Docker Volumes for persistent data storage
+volumes:
+  postgres_data:
